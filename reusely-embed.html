@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="https://widget.reusely.com/v3.js"></script>
+    <div class="buyback-widget"></div>
+
+    <script defer>
+      new Buyback({
+        tenantId: "97184a4beef74ae0d5d97eaa4c006f0dc634762f31ed15dbf6d98d9d5bd59bba",
+        apiKey: "zBDiwGWqYJXSpNGHEgTy52M5Eartji62M5WvibjJGRiur3dKqesOvQp6I2WcWmJX",
+        disableFloatButton: false
+      });
+    </script>
+
+    <script>
+      function sendHeight() {
+        const height = document.body.scrollHeight;
+        parent.postMessage({ type: 'resize', height }, '*');
+      }
+
+      new ResizeObserver(sendHeight).observe(document.body);
+      window.addEventListener('load', sendHeight);
+    </script>
+  </body>
+</html>
